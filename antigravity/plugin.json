@@ -1,4 +1,5 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "universal-actor-factory",
   "displayName": "Universal Actor Factory",
   "description": "EU tenders, EU VAT checks, package vulnerability scans and SEC filings as MCP tools via Apify Actors.",
@@ -11,7 +12,17 @@
   "suggestedPrompts": [
     "Search EU TED tenders for software in Italy, Germany and France",
     "Validate this EU VAT number with VIES",
-    "Check whether this package version has known vulnerabilities",
-    "List recent SEC filings for this company CIK"
+    "Check whether this package version has known vulnerabilities"
+  ],
+  "homepage": "https://github.com/DavanzoKeoma/universal-actor-factory",
+  "repository": "https://github.com/DavanzoKeoma/universal-actor-factory",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "apify",
+    "eu-tenders",
+    "vat",
+    "cve",
+    "sec-edgar"
   ]
 }
