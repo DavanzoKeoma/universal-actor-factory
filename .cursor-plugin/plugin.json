@@ -20,5 +20,6 @@
     "open-data"
   ],
   "category": "data",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./mcp.json",
+  "logo": "./assets/logo.svg"
 }
