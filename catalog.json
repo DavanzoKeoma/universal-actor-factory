@@ -1,0 +1,443 @@
+{
+  "owner": "davanzo_keoma",
+  "pilot_tools": [
+    "eu-ted-tenders-mcp-bridge",
+    "eu-vies-vat-mcp-bridge",
+    "osv-cve-security-mcp-bridge",
+    "sec-edgar-filings-mcp-bridge"
+  ],
+  "mcp_endpoint_pilot": "https://mcp.apify.com?tools=davanzo_keoma/eu-ted-tenders-mcp-bridge,davanzo_keoma/eu-vies-vat-mcp-bridge,davanzo_keoma/osv-cve-security-mcp-bridge,davanzo_keoma/sec-edgar-filings-mcp-bridge",
+  "actors": [
+    {
+      "slug": "eu-ted-tenders-mcp-bridge",
+      "title": "EU TED Public Tenders Search API",
+      "description": "Search EU TED public procurement notices by keyword, buyer country, CPV and form type. Default output returns notice ID, title, deadline and source URL for B2B tender monitoring, n8n, Make and AI agents.",
+      "outcome": "Turn broad EU procurement searches into a short, structured tender shortlist with deadlines and source links.",
+      "source": "EU Tenders Electronic Daily (TED) Search API v3",
+      "url": "https://apify.com/davanzo_keoma/eu-ted-tenders-mcp-bridge",
+      "example_input": {
+        "keywords": "software",
+        "buyerCountries": [
+          "ITA",
+          "DEU",
+          "FRA"
+        ],
+        "cpvCodes": [],
+        "formType": "competition",
+        "preferredLanguage": "eng",
+        "maxItems": 10,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "notice_id",
+        "title",
+        "deadline_iso",
+        "source_url"
+      ]
+    },
+    {
+      "slug": "eu-vies-vat-mcp-bridge",
+      "title": "EU VIES VAT Number Checker",
+      "description": "Validate EU VAT numbers through the European Commission VIES service for B2B onboarding, CRM and invoicing. Default output returns VAT ID, validity, entity name and request ID.",
+      "outcome": "Check EU VAT numbers in batch and keep the validity result, entity name and consultation reference together.",
+      "source": "European Commission VIES REST service",
+      "url": "https://apify.com/davanzo_keoma/eu-vies-vat-mcp-bridge",
+      "example_input": {
+        "vatNumbers": [
+          "ATU18522105"
+        ],
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "vat_id",
+        "valid",
+        "entity_name",
+        "request_id"
+      ]
+    },
+    {
+      "slug": "mcp-financial-amortization-engine",
+      "title": "Loan Amortization Calculator API",
+      "description": "Calculate deterministic loan and mortgage amortization schedules without LLM arithmetic errors. Default output returns period, payment, principal and remaining balance for finance workflows and AI agents.",
+      "outcome": "Generate loan and mortgage schedule rows with repeatable arithmetic instead of asking a language model to calculate them.",
+      "source": "Deterministic local calculation; no external data source",
+      "url": "https://apify.com/davanzo_keoma/mcp-financial-amortization-engine",
+      "example_input": {
+        "principal": 200000,
+        "annualInterestRatePct": 3.75,
+        "termMonths": 240,
+        "method": "french",
+        "extraMonthlyPayment": 0,
+        "currency": "EUR",
+        "maxPeriods": 12,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "period",
+        "payment",
+        "principal",
+        "balance"
+      ]
+    },
+    {
+      "slug": "ecb-fx-rates-mcp-bridge",
+      "title": "ECB Exchange Rates & Currency Converter",
+      "description": "Convert currencies with ECB reference exchange rates served through Frankfurter. Default output returns currency pair, rate, converted amount and rate date for ERP, finance and AI workflows.",
+      "outcome": "Convert one amount into several target currencies and keep the rate date attached to every result.",
+      "source": "ECB reference exchange rates served through the Frankfurter API",
+      "url": "https://apify.com/davanzo_keoma/ecb-fx-rates-mcp-bridge",
+      "example_input": {
+        "baseCurrency": "EUR",
+        "targetCurrencies": [
+          "USD",
+          "GBP",
+          "CHF"
+        ],
+        "amount": 100,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "pair",
+        "rate",
+        "converted_amount",
+        "rate_date"
+      ]
+    },
+    {
+      "slug": "osv-cve-security-mcp-bridge",
+      "title": "OSV CVE Vulnerability Scanner",
+      "description": "Check npm, PyPI, Go, Maven, Cargo and NuGet package versions against OSV.dev. Default output returns vulnerability ID, severity, summary and fixed version for DevSecOps and CI workflows.",
+      "outcome": "Check a package version against known OSV advisories and return severity, summary and fixed version in a compact record.",
+      "source": "OSV.dev vulnerability database",
+      "url": "https://apify.com/davanzo_keoma/osv-cve-security-mcp-bridge",
+      "example_input": {
+        "ecosystem": "npm",
+        "packageName": "lodash",
+        "version": "4.17.15",
+        "maxItems": 10,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "vuln_id",
+        "severity",
+        "summary",
+        "fixed_version"
+      ]
+    },
+    {
+      "slug": "npm-pypi-package-intel-bridge",
+      "title": "npm & PyPI Package Version Checker",
+      "description": "Check npm and PyPI packages for latest version, license and registry URL. Use specs such as npm:zod or pypi:requests; extended mode adds dependency and deprecation details.",
+      "outcome": "Check the latest version, license and registry link for npm and PyPI packages in one structured batch.",
+      "source": "Official npm and PyPI package registry JSON endpoints",
+      "url": "https://apify.com/davanzo_keoma/npm-pypi-package-intel-bridge",
+      "example_input": {
+        "packages": [
+          "npm:zod",
+          "pypi:requests",
+          "npm:apify"
+        ],
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "package_id",
+        "latest_version",
+        "license",
+        "registry_url"
+      ]
+    },
+    {
+      "slug": "mcp-saas-unit-economics-engine",
+      "title": "SaaS Unit Economics Calculator",
+      "description": "Evaluate SaaS scenarios deterministically. Default output returns LTV/CAC, CAC payback and Rule of 40; extended mode adds NRR, Burn Multiple, gross margin and health grade.",
+      "outcome": "Compare SaaS scenarios with repeatable LTV/CAC, payback and Rule of 40 calculations.",
+      "source": "Deterministic local calculation; no external data source",
+      "url": "https://apify.com/davanzo_keoma/mcp-saas-unit-economics-engine",
+      "example_input": {
+        "scenarios": [
+          {
+            "scenario_id": "base-b2b-saas",
+            "monthly_arpu": 199,
+            "gross_margin_pct": 82,
+            "monthly_churn_pct": 2.5,
+            "cac": 1200,
+            "yoy_growth_pct": 48,
+            "fcf_margin_pct": -5,
+            "nrr_pct": 112,
+            "net_burn_annual": 180000,
+            "net_new_arr_annual": 240000
+          }
+        ],
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "scenario_id",
+        "ltv_cac_ratio",
+        "payback_months",
+        "rule_of_40"
+      ]
+    },
+    {
+      "slug": "open-meteo-climate-mcp-bridge",
+      "title": "Open-Meteo Weather Forecast API",
+      "description": "Get daily Open-Meteo forecasts by latitude and longitude. Default output returns date, maximum temperature, precipitation and location; extended mode adds wind and solar radiation.",
+      "outcome": "Get daily forecast rows by coordinates, with location and date attached to temperature and precipitation values.",
+      "source": "Open-Meteo forecast API",
+      "url": "https://apify.com/davanzo_keoma/open-meteo-climate-mcp-bridge",
+      "example_input": {
+        "locations": [
+          {
+            "label": "Venice-IT",
+            "latitude": 45.44,
+            "longitude": 12.32
+          }
+        ],
+        "forecastDays": 3,
+        "timezone": "UTC",
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "forecast_date",
+        "temp_max_c",
+        "precipitation_mm",
+        "location_key"
+      ]
+    },
+    {
+      "slug": "gleif-lei-entity-mcp-bridge",
+      "title": "GLEIF LEI Company Lookup",
+      "description": "Look up companies by exact LEI code, legal name or country in the GLEIF registry. Default output returns LEI, legal name, jurisdiction and entity status; extended mode adds BIC details.",
+      "outcome": "Resolve legal entities by exact LEI, legal name or country and return status and jurisdiction in a compact record.",
+      "source": "GLEIF LEI registry API",
+      "url": "https://apify.com/davanzo_keoma/gleif-lei-entity-mcp-bridge",
+      "example_input": {
+        "countryCode": "IT",
+        "legalNameQuery": "",
+        "leiCode": "",
+        "maxItems": 5,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "lei_code",
+        "legal_name",
+        "jurisdiction",
+        "entity_status"
+      ]
+    },
+    {
+      "slug": "mcp-seo-keyword-intent-clusterer",
+      "title": "SEO Keyword Intent & Cluster Tool",
+      "description": "Classify keyword search intent and cluster related terms with deterministic TF-IDF similarity. Default output returns primary intent, representative term, cluster keywords and keyword count.",
+      "outcome": "Group related keywords by search intent and topical similarity so content planning starts from clusters, not a flat list.",
+      "source": "Deterministic local TF-IDF calculation; no external data source",
+      "url": "https://apify.com/davanzo_keoma/mcp-seo-keyword-intent-clusterer",
+      "example_input": {
+        "keywords": [
+          "how to calculate saas ltv",
+          "saas ltv formula guide",
+          "best crm software comparison",
+          "crm software alternatives",
+          "buy ergonomic office chair online",
+          "ergonomic office chair discount"
+        ],
+        "similarityThreshold": 0.25,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "primary_intent",
+        "representative_term",
+        "keywords",
+        "keyword_count"
+      ]
+    },
+    {
+      "slug": "sec-edgar-filings-mcp-bridge",
+      "title": "SEC EDGAR Company Filings Search",
+      "description": "Retrieve recent SEC EDGAR filing metadata by company CIK and form type, including 10-K, 10-Q, 8-K and Form 4. Default output returns accession number, form, date and document URL.",
+      "outcome": "List recent SEC filings for a company CIK and return form type, filing date and document link.",
+      "source": "SEC EDGAR company submissions data",
+      "url": "https://apify.com/davanzo_keoma/sec-edgar-filings-mcp-bridge",
+      "example_input": {
+        "cik": "0000320193",
+        "formTypes": [
+          "10-K",
+          "10-Q",
+          "8-K"
+        ],
+        "maxItems": 5,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "accession_number",
+        "form_type",
+        "filing_date",
+        "document_url"
+      ]
+    },
+    {
+      "slug": "crossref-doi-research-mcp-bridge",
+      "title": "Crossref DOI & Research Paper Search",
+      "description": "Search Crossref scholarly works by query or DOI. Default output returns DOI, title, publication year and source URL; extended mode adds publisher, work type and citation count.",
+      "outcome": "Search scholarly works by topic or resolve an exact DOI into title, year and source link.",
+      "source": "Crossref public Works API",
+      "url": "https://apify.com/davanzo_keoma/crossref-doi-research-mcp-bridge",
+      "example_input": {
+        "query": "machine learning automation",
+        "doi": "",
+        "maxItems": 5,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "doi",
+        "title",
+        "published_year",
+        "source_url"
+      ]
+    },
+    {
+      "slug": "mcp-eu-vat-invoice-reconciler",
+      "title": "EU VAT Invoice Calculator & Reconciler",
+      "description": "Reconcile EU invoice lines in integer cents from net or gross amounts. Default output returns net, VAT and gross totals; extended mode adds cross-border treatment and country logic.",
+      "outcome": "Reconcile EU invoice lines from net or gross amounts with integer-cent arithmetic and explicit country logic in extended mode.",
+      "source": "Deterministic local calculation; no external data source",
+      "url": "https://apify.com/davanzo_keoma/mcp-eu-vat-invoice-reconciler",
+      "example_input": {
+        "lines": [
+          {
+            "line_id": "L-001",
+            "net_amount": 1000,
+            "vat_rate_pct": 22,
+            "supplier_country": "IT",
+            "buyer_country": "IT",
+            "b2b_valid_vat": true,
+            "currency": "EUR"
+          },
+          {
+            "line_id": "L-002",
+            "net_amount": 500,
+            "vat_rate_pct": 19,
+            "supplier_country": "IT",
+            "buyer_country": "DE",
+            "b2b_valid_vat": true,
+            "currency": "EUR"
+          },
+          {
+            "line_id": "L-003",
+            "gross_amount": 244,
+            "vat_rate_pct": 22,
+            "supplier_country": "IT",
+            "buyer_country": "IT",
+            "b2b_valid_vat": false,
+            "currency": "EUR"
+          }
+        ],
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "line_id",
+        "net_amount",
+        "vat_amount",
+        "gross_amount"
+      ]
+    },
+    {
+      "slug": "openfoodfacts-gtin-mcp-bridge",
+      "title": "Open Food Facts Barcode Lookup",
+      "description": "Look up EAN, GTIN and UPC food barcodes in Open Food Facts. Default output returns product name, brand and Nutri-Score; extended mode adds categories and allergens.",
+      "outcome": "Resolve product barcodes into product name, brand and Nutri-Score records for catalogue enrichment.",
+      "source": "Open Food Facts API",
+      "url": "https://apify.com/davanzo_keoma/openfoodfacts-gtin-mcp-bridge",
+      "example_input": {
+        "barcodes": [
+          "3017620422003",
+          "5449000000996",
+          "8076800195057"
+        ],
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "gtin_code",
+        "product_name",
+        "brand",
+        "nutriscore"
+      ]
+    },
+    {
+      "slug": "eurostat-open-stats-mcp-bridge",
+      "title": "Eurostat Inflation & EU Statistics API",
+      "description": "Query Eurostat datasets such as HICP inflation by geography and period. Default output returns geo, period, value and unit; extended mode adds dataset label and source detail.",
+      "outcome": "Query Eurostat observations by dataset, geography and period, with the unit kept beside the value.",
+      "source": "Eurostat dissemination statistics API (JSON-stat)",
+      "url": "https://apify.com/davanzo_keoma/eurostat-open-stats-mcp-bridge",
+      "example_input": {
+        "datasetCode": "prc_hicp_manr",
+        "geoCodes": [
+          "EU27_2020"
+        ],
+        "coicop": "CP00",
+        "lastTimePeriod": 3,
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "geo",
+        "period",
+        "value",
+        "unit"
+      ]
+    },
+    {
+      "slug": "mcp-cron-sla-schedule-planner",
+      "title": "Cron Schedule & SLA Error Budget Planner",
+      "description": "Parse five-field cron expressions and calculate next run, schedule summary and SLA error budget. Built for SRE planning, automation reviews and AI agents that need deterministic dates.",
+      "outcome": "Validate five-field cron expressions, calculate the next run and translate SLA targets into error-budget minutes.",
+      "source": "Deterministic local calculation; no external data source",
+      "url": "https://apify.com/davanzo_keoma/mcp-cron-sla-schedule-planner",
+      "example_input": {
+        "schedules": [
+          {
+            "expression": "*/15 * * * *",
+            "sla_target_pct": 99.9,
+            "window_days": 30,
+            "timezone": "UTC"
+          },
+          {
+            "expression": "0 8 * * 1-5",
+            "sla_target_pct": 99.5,
+            "window_days": 30,
+            "timezone": "UTC"
+          },
+          {
+            "expression": "0 0 1 * *",
+            "sla_target_pct": 99.95,
+            "window_days": 90,
+            "timezone": "UTC"
+          }
+        ],
+        "referenceUtc": "",
+        "mcp_compact_mode": true,
+        "chunkSize": 10
+      },
+      "compact_fields": [
+        "expression",
+        "next_run_iso",
+        "human_summary",
+        "sla_budget_minutes"
+      ]
+    }
+  ]
+}

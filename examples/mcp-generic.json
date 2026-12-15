@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "universal-actor-factory": {
+      "url": "https://mcp.apify.com?tools=davanzo_keoma/eu-ted-tenders-mcp-bridge,davanzo_keoma/eu-vies-vat-mcp-bridge,davanzo_keoma/osv-cve-security-mcp-bridge,davanzo_keoma/sec-edgar-filings-mcp-bridge"
+    }
+  }
+}

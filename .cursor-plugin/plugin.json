@@ -1,0 +1,24 @@
+{
+  "name": "universal-actor-factory",
+  "displayName": "Universal Actor Factory",
+  "version": "0.1.0",
+  "description": "EU tenders, EU VAT checks, package vulnerability scans and SEC filings as MCP tools via Apify Actors.",
+  "author": {
+    "name": "Keoma Davanzo",
+    "url": "https://github.com/DavanzoKeoma"
+  },
+  "homepage": "https://github.com/DavanzoKeoma/universal-actor-factory",
+  "repository": "https://github.com/DavanzoKeoma/universal-actor-factory",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "apify",
+    "eu-tenders",
+    "vat",
+    "cve",
+    "sec-edgar",
+    "open-data"
+  ],
+  "category": "data",
+  "mcpServers": "./mcp.json"
+}
