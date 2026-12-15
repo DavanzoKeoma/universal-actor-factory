@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DavanzoKeoma/universal-actor-factory",
+  "title": "Universal Actor Factory",
+  "description": "EU tenders, EU VAT checks, CVE scans and SEC filings via Apify Actors.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/DavanzoKeoma/universal-actor-factory",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "universal-actor-factory-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token from your Apify account settings.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

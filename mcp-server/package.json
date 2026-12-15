@@ -1,0 +1,32 @@
+{
+  "name": "universal-actor-factory-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for EU tenders, EU VAT checks, CVE scans and SEC filings via Apify Actors.",
+  "license": "MIT",
+  "author": "Keoma Davanzo",
+  "homepage": "https://github.com/DavanzoKeoma/universal-actor-factory",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DavanzoKeoma/universal-actor-factory.git"
+  },
+  "mcpName": "io.github.DavanzoKeoma/universal-actor-factory",
+  "bin": {
+    "universal-actor-factory-mcp": "bin/server.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "apify",
+    "eu-tenders",
+    "vat",
+    "cve",
+    "sec-edgar"
+  ]
+}

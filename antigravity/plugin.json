@@ -1,0 +1,17 @@
+{
+  "name": "universal-actor-factory",
+  "displayName": "Universal Actor Factory",
+  "description": "EU tenders, EU VAT checks, package vulnerability scans and SEC filings as MCP tools via Apify Actors.",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Keoma Davanzo",
+    "url": "https://github.com/DavanzoKeoma"
+  },
+  "suggestedPrompts": [
+    "Search EU TED tenders for software in Italy, Germany and France",
+    "Validate this EU VAT number with VIES",
+    "Check whether this package version has known vulnerabilities",
+    "List recent SEC filings for this company CIK"
+  ]
+}

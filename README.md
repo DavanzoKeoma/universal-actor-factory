@@ -58,7 +58,7 @@ For n8n and Make, use the Apify integration in your workflow platform and select
 | Eurostat Inflation & EU Statistics API | Query Eurostat observations by dataset, geography and period, with the unit kept beside the value. | [eurostat-open-stats-mcp-bridge](https://apify.com/davanzo_keoma/eurostat-open-stats-mcp-bridge) |
 | Cron Schedule & SLA Error Budget Planner | Validate five-field cron expressions, calculate the next run and translate SLA targets into error-budget minutes. | [mcp-cron-sla-schedule-planner](https://apify.com/davanzo_keoma/mcp-cron-sla-schedule-planner) |
 
-Machine-readable catalogue: [`catalog.json`](catalog.json).
+Machine-readable catalogue: [`catalog.json`](catalog.json). Channel-by-channel status: [`SATELLITES.md`](SATELLITES.md).
 
 ## How it works
 
