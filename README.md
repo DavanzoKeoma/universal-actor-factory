@@ -2,6 +2,8 @@
 
 [![DavanzoKeoma/universal-actor-factory MCP server](https://glama.ai/mcp/servers/DavanzoKeoma/universal-actor-factory/badges/score.svg)](https://glama.ai/mcp/servers/DavanzoKeoma/universal-actor-factory)
 
+[![Universal Actor Factory — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-davanzokeoma-universal-actor-factory?utm_source=badge)
+
 Structured data tools for AI agents and automation workflows, published as Apify Actors by `davanzo_keoma`. This repository is the public catalogue and MCP configuration bundle. The Actors themselves run on Apify under your own Apify account; signing in to Apify is required to run them.
 
 Install the local MCP server with `npx universal-actor-factory-mcp` (stdio, requires your own `APIFY_TOKEN`), or get the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=keomadavanzo.universal-actor-factory). Also listed on [Glama](https://glama.ai/mcp/servers/DavanzoKeoma/universal-actor-factory) and the official MCP Registry as `io.github.DavanzoKeoma/universal-actor-factory`.
