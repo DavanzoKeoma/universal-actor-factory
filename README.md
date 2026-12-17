@@ -1,6 +1,12 @@
 # Universal Actor Factory
 
+[![DavanzoKeoma/universal-actor-factory MCP server](https://glama.ai/mcp/servers/DavanzoKeoma/universal-actor-factory/badges/score.svg)](https://glama.ai/mcp/servers/DavanzoKeoma/universal-actor-factory)
+
 Structured data tools for AI agents and automation workflows, published as Apify Actors by `davanzo_keoma`. This repository is the public catalogue and MCP configuration bundle. The Actors themselves run on Apify under your own Apify account; signing in to Apify is required to run them.
+
+Install the local MCP server with `npx universal-actor-factory-mcp` (stdio, requires your own `APIFY_TOKEN`), or get the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=keomadavanzo.universal-actor-factory). Also listed on [Glama](https://glama.ai/mcp/servers/DavanzoKeoma/universal-actor-factory) and the official MCP Registry as `io.github.DavanzoKeoma/universal-actor-factory`.
+
+**Pricing, transparent:** every Actor costs $0.02 per start + $0.002 per primary event (for example, 10 results ≈ $0.04 total). Apify Store plan discounts apply automatically: Bronze −10%, Silver −20%, Gold −30%. You pay Apify directly under your own account; there is no separate subscription for this repository.
 
 ## Start with the pilot set
 
